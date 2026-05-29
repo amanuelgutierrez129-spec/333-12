@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GetcinPro - Financial Information Consulting Services</title>
+    <style>
+        :root {
+            --cinnabar-red: #B82601;
+            --navy-blue: #0F2C5C;
+            --moon-white: #F5F8FA;
+            --teal-gray: #5A7380;
+            --haze-blue: #89A1C8;
+            --gilded-gold: #C8A96E;
+            --white: #ffffff;
+            --dark-text: #222831;
+            --gray-text: #666;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--white);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header & Navbar */
+        header {
+            background: linear-gradient(135deg, var(--navy-blue), #153775);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+        }
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gilded-gold);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--white);
+        }
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        .main-nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--cinnabar-red);
+            transition: 0.3s;
+        }
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+        .menu-btn {
+            display: none;
+            font-size: 26px;
+            color: var(--white);
+            cursor: pointer;
+        }
+        .mobile-nav {
+            position: fixed;
+            top: 75px;
+            left: -100%;
+            width: 100%;
+            height: calc(100vh - 75px);
+            background: var(--navy-blue);
+            transition: 0.4s ease;
+            padding: 40px 30px;
+        }
+        .mobile-nav.active {
+            left: 0;
+        }
+        .mobile-nav ul {
+            list-style: none;
+        }
+        .mobile-nav li {
+            margin: 25px 0;
+        }
+        .mobile-nav a {
+            color: var(--white);
+            font-size: 18px;
+            text-decoration: none;
+            display: block;
+        }
+        /* Hero Section */
+        .hero {
+            margin-top: 75px;
+            height: 90vh;
+            background: linear-gradient(rgba(15,44,92,0.85), rgba(184,38,1,0.75)), url(https://amanuelgutierrez129-spec.github.io/333-12/45.jpg) center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+        }
+        .hero-content h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero-content p {
+            font-size: 18px;
+            max-width: 650px;
+            margin-bottom: 35px;
+            color: var(--moon-white);
+        }
+        .btn-primary {
+            background: var(--cinnabar-red);
+            color: var(--white);
+            padding: 14px 32px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: #a01f00;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(184,38,1,0.3);
+        }
+        /* Common Section Style */
+        section {
+            padding: 90px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-size: 38px;
+            color: var(--navy-blue);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        .section-title h2::after {
+            content: '';
+            width: 70px;
+            height: 3px;
+            background: var(--cinnabar-red);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .section-title p {
+            color: var(--teal-gray);
+            margin-top: 15px;
+            font-size: 16px;
+        }
+        /* About Us */
+        .about-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-img img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+        .about-text h3 {
+            font-size: 26px;
+            color: var(--navy-blue);
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            color: var(--gray-text);
+            margin-bottom: 18px;
+        }
+        .about-subsection {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--moon-white);
+            border-radius: 8px;
+        }
+        .about-subsection h4 {
+            color: var(--navy-blue);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        .about-subsection ul {
+            list-style: disc;
+            margin-left: 20px;
+            color: var(--gray-text);
+        }
+        .about-subsection li {
+            margin-bottom: 8px;
+        }
+        /* Services */
+        .services-bg {
+            background-color: var(--moon-white);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--white);
+            padding: 35px 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(90,115,128,0.1);
+            transition: 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+        .service-card h4 {
+            font-size: 22px;
+            color: var(--navy-blue);
+            margin: 15px 0;
+        }
+        .service-card p {
+            color: var(--teal-gray);
+            margin-bottom: 15px;
+        }
+        .service-sub-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--haze-blue);
+        }
+        .service-sub-details h5 {
+            color: var(--cinnabar-red);
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .service-sub-details ul {
+            list-style: circle;
+            margin-left: 20px;
+            font-size: 14px;
+            color: var(--gray-text);
+        }
+        /* Data Display Module */
+        .data-module {
+            background: var(--moon-white);
+            padding: 40px 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e6ed;
+        }
+        .data-label {
+            color: var(--gilded-gold);
+            font-weight: 600;
+        }
+        .data-value {
+            color: var(--teal-gray);
+            font-weight: 700;
+            font-size: 17px;
+        }
+        /* Company Info */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 40px;
+        }
+        .info-box {
+            padding: 30px;
+            border: 1px solid var(--haze-blue);
+            border-radius: 10px;
+        }
+        .info-box h4 {
+            color: var(--navy-blue);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        .info-box p {
+            color: var(--gray-text);
+            line-height: 1.8;
+        }
+        .info-sub-content {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .info-sub-item {
+            padding: 10px;
+            background-color: var(--white);
+            border-radius: 6px;
+        }
+        .info-sub-item h6 {
+            color: var(--cinnabar-red);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .info-sub-item p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        /* Contact Page */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .contact-info h3 {
+            font-size: 24px;
+            color: var(--navy-blue);
+            margin-bottom: 25px;
+        }
+        .contact-info .contact-item {
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .contact-item i {
+            color: var(--cinnabar-red);
+            font-size: 20px;
+            margin-top: 5px;
+        }
+        .contact-item div h5 {
+            font-size: 16px;
+            color: var(--navy-blue);
+            margin-bottom: 5px;
+        }
+        .contact-item div p {
+            color: var(--gray-text);
+        }
+        .contact-sub-info {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+        .contact-sub-info h4 {
+            color: var(--navy-blue);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .contact-sub-info p {
+            font-size: 14px;
+            color: var(--gray-text);
+            margin-bottom: 10px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--haze-blue);
+            border-radius: 8px;
+            background: var(--moon-white);
+            outline: none;
+            transition: 0.3s;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--cinnabar-red);
+        }
+        .contact-form button {
+            border: none;
+            cursor: pointer;
+        }
+        .submit-tip {
+            margin-top: 15px;
+            color: #27ae60;
+            display: none;
+        }
+        /* Footer */
+        footer {
+            background: var(--navy-blue);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h4 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: var(--gilded-gold);
+        }
+        .footer-col p, .footer-col a {
+            color: #c0c8d6;
+            text-decoration: none;
+            line-height: 1.9;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #23406b;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        /* Responsive Mobile */
+        @media (max-width: 992px) {
+            .main-nav {
+                display: none;
+            }
+            .menu-btn {
+                display: block;
+            }
+            .about-wrap, .contact-wrap, .info-grid, .footer-content {
+                grid-template-columns: 1fr;
+            }
+            .services-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+            .hero-content h1 {
+                font-size: 38px;
+            }
+            section {
+                padding: 60px 0;
+            }
+            .info-sub-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 576px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 30px;
+            }
+            .section-title h2 {
+                font-size: 28px;
+            }
+            .nav-wrap {
+                height: 65px;
+            }
+            .mobile-nav {
+                top: 65px;
+            }
+            .hero {
+                margin-top: 65px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-wrap">
+            <a href="#home" class="logo">Getcin<span>Pro</span></a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#company">Company Profile</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="menu-btn" id="menuBtn">☰</div>
+        </div>
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="#home" class="mobile-link">Home</a></li>
+                <li><a href="#about" class="mobile-link">About Us</a></li>
+                <li><a href="#services" class="mobile-link">Services</a></li>
+                <li><a href="#company" class="mobile-link">Company Profile</a></li>
+                <li><a href="#contact" class="mobile-link">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Professional Financial Information Consulting</h1>
+                <p>GetcinPro provides global high-standard financial consulting solutions, market data analysis, asset allocation guidance and one-stop financial strategic planning services for enterprises and individual investors worldwide.</p>
+                <a href="#contact" class="btn-primary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About GetcinPro</h2>
+                <p>Established with professional vision, leading the new trend of financial consulting industry</p>
+            </div>
+            <div class="about-wrap">
+                <div class="about-img">
+                    <img src="https://amanuelgutierrez129-spec.github.io/333-12/46.jpg" alt="Company Image">
+                </div>
+                <div class="about-text">
+                    <h3>Your Trusted Financial Consulting Partner</h3>
+                    <p>GetcinPro is a comprehensive financial information consulting institution registered in Northern Ireland, focusing on cross-border financial information research, market trend prediction, investment risk assessment and financial business planning.</p>
+                    <p>We have a senior professional team with rich industry experience, deeply insight into global financial market rules, accurately capture market changes, and tailor stable and reliable financial decision-making suggestions for every client.</p>
+                    <p>Adhering to the service tenet of integrity, professionalism, efficiency and innovation, we always take customer interests as the core, and strive to create stable value returns for global customers.</p>
+                    <!-- Data Display Module -->
+                    <div class="data-module">
+                        <div class="data-item">
+                            <span class="data-label">Established Years</span>
+                            <span class="data-value">12+ Years Industry Experience</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Global Service Clients</span>
+                            <span class="data-value">8000+ Cooperative Clients</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Professional Consultant Team</span>
+                            <span class="data-value">150+ Senior Analysts</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 新增关于我们子板块描述 -->
+                    <div class="about-subsection">
+                        <h4>Our Core Competencies</h4>
+                        <ul>
+                            <li>Deep industry expertise in global financial markets across 5+ major regions (Europe, North America, Asia-Pacific, Middle East, Africa)</li>
+                            <li>Proprietary data analytics system with real-time market monitoring and predictive modeling capabilities</li>
+                            <li>Regulatory compliance expertise across multiple jurisdictions, ensuring all advice adheres to local financial regulations</li>
+                            <li>Customized service approach tailored to enterprise size, industry sector, and risk tolerance</li>
+                            <li>Long-term client relationship management with dedicated account managers for ongoing support</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="about-subsection">
+                        <h4>Our Certification & Accreditation</h4>
+                        <ul>
+                            <li>Registered with the Financial Conduct Authority (FCA) in the United Kingdom</li>
+                            <li>Member of the International Financial Consulting Association (IFCA)</li>
+                            <li>ISO 9001 certified for quality management systems</li>
+                            <li>Compliance with GDPR for data protection and privacy</li>
+                            <li>Regular independent audit of consulting methodologies and processes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Services Section -->
+    <section id="services" class="services-bg">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Core Services</h2>
+                <p>Diversified financial consulting services to meet all your financial needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h4>Financial Market Analysis</h4>
+                    <p>Real-time global financial market data sorting, trend research and judgment, regular professional market analysis reports output.</p>
+                    <!-- 新增服务子描述 -->
+                    <div class="service-sub-details">
+                        <h5>Key Deliverables:</h5>
+                        <ul>
+                            <li>Daily market briefings with key indicators and trend analysis</li>
+                            <li>Weekly sector-specific deep dive reports</li>
+                            <li>Monthly macroeconomic outlook with predictive analytics</li>
+                            <li>Custom ad-hoc analysis for specific investment opportunities</li>
+                            <li>Comparative analysis of regional market performance</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <h4>Investment Risk Consulting</h4>
+                    <p>Comprehensive investment project risk assessment, risk early warning reminder and reasonable risk avoidance plan formulation.</p>
+                    <!-- 新增服务子描述 -->
+                    <div class="service-sub-details">
+                        <h5>Key Deliverables:</h5>
+                        <ul>
+                            <li>Quantitative risk assessment models for investment portfolios</li>
+                            <li>Stress testing for market volatility scenarios</li>
+                            <li>Risk mitigation strategies tailored to risk appetite</li>
+                            <li>Early warning system for emerging risk factors</li>
+                            <li>Regulatory risk compliance assessment</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <h4>Cross-border Financial Planning</h4>
+                    <p>Cross-border capital layout, overseas asset allocation consulting and global financial resource docking services.</p>
+                    <!-- 新增服务子描述 -->
+                    <div class="service-sub-details">
+                        <h5>Key Deliverables:</h5>
+                        <ul>
+                            <li>Cross-border tax optimization strategies</li>
+                            <li>Currency risk management frameworks</li>
+                            <li>International regulatory compliance roadmap</li>
+                            <li>Overseas investment structure design</li>
+                            <li>Cross-border payment and settlement optimization</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <h4>Enterprise Financial Consulting</h4>
+                    <p>Enterprise financial operation optimization, financial budget management and financing scheme customized planning.</p>
+                    <!-- 新增服务子描述 -->
+                    <div class="service-sub-details">
+                        <h5>Key Deliverables:</h5>
+                        <ul>
+                            <li>Financial health assessment and optimization plan</li>
+                            <li>Budgeting and forecasting models</li>
+                            <li>Capital structure optimization recommendations</li>
+                            <li>Financing strategy and investor relations support</li>
+                            <li>Financial reporting and governance improvement</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <h4>Personal Wealth Management</h4>
+                    <p>High net worth customer wealth allocation, stable income planning and personal financial asset management guidance.</p>
+                    <!-- 新增服务子描述 -->
+                    <div class="service-sub-details">
+                        <h5>Key Deliverables:</h5>
+                        <ul>
+                            <li>Personalized wealth allocation strategy</li>
+                            <li>Retirement and estate planning</li>
+                            <li>Tax-efficient investment structures</li>
+                            <li>Asset protection and succession planning</li>
+                            <li>Regular portfolio performance reviews</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <h4>Financial Information Research</h4>
+                    <p>Industry financial policy interpretation, market hot information sorting and exclusive industry research data support.</p>
+                    <!-- 新增服务子描述 -->
+                    <div class="service-sub-details">
+                        <h5>Key Deliverables:</h5>
+                        <ul>
+                            <li>Regulatory policy impact analysis</li>
+                            <li>Industry trend research and white papers</li>
+                            <li>Competitor benchmarking analysis</li>
+                            <li>Emerging market opportunity identification</li>
+                            <li>Custom research projects for specific sectors</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Profile Section -->
+    <section id="company">
+        <div class="container">
+            <div class="section-title">
+                <h2>Company Profile</h2>
+                <p>Formal qualification, standardized operation, standardized service process</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>Corporate Philosophy</h4>
+                    <p>GetcinPro always adheres to professional, rigorous and transparent service philosophy, abides by local financial industry regulations, standardizes service procedures, focuses on long-term stable development, and wins long-term trust of customers with sincere service and professional strength.</p>
+                    <!-- 新增公司简介子内容 -->
+                    <div class="info-sub-content">
+                        <div class="info-sub-item">
+                            <h6>Core Values</h6>
+                            <p>Integrity: Upholding the highest ethical standards in all client interactions</p>
+                        </div>
+                        <div class="info-sub-item">
+                            <h6>Service Promise</h6>
+                            <p>Delivering unbiased, data-driven advice focused on client success</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h4>Service Advantage</h4>
+                    <p>We own independent financial data research center, real-time synchronous global financial dynamic information, localized team operation mode, fast response customer service mechanism, and provide 7×24 hours professional financial consulting support.</p>
+                    <!-- 新增公司简介子内容 -->
+                    <div class="info-sub-content">
+                        <div class="info-sub-item">
+                            <h6>Technology Advantage</h6>
+                            <p>AI-powered analytics platform for real-time market monitoring and predictive insights</p>
+                        </div>
+                        <div class="info-sub-item">
+                            <h6>Team Advantage</h6>
+                            <p>Multilingual consultants with local market expertise across 20+ countries</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h4>Development Vision</h4>
+                    <p>In the future, GetcinPro will continue to expand global service layout, optimize service system, enrich financial service categories, and strive to become the most influential professional financial information consulting brand in Europe and even the world.</p>
+                    <!-- 新增公司简介子内容 -->
+                    <div class="info-sub-content">
+                        <div class="info-sub-item">
+                            <h6>Short-term Goals (1-3 Years)</h6>
+                            <p>Expand to 5 new regional markets and launch 3 new specialized service lines</p>
+                        </div>
+                        <div class="info-sub-item">
+                            <h6>Long-term Goals (3-5 Years)</h6>
+                            <p>Establish regional hubs in key financial centers and achieve 50% revenue growth</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h4>Service Scope</h4>
+                    <p>Business covers financial information consultation, investment consulting, asset management consulting, enterprise financial planning, cross-border financial business consulting and other full-field financial related service fields.</p>
+                    <!-- 新增公司简介子内容 -->
+                    <div class="info-sub-content">
+                        <div class="info-sub-item">
+                            <h6>Industry Coverage</h6>
+                            <p>Financial services, technology, manufacturing, real estate, healthcare, energy, retail</p>
+                        </div>
+                        <div class="info-sub-item">
+                            <h6>Client Segments</h6>
+                            <p>Fortune 500 enterprises, mid-market companies, high-net-worth individuals, family offices</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="services-bg">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Leave your needs, we will reply to you as soon as possible</p>
+            </div>
+            <div class="contact-wrap">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <i>📍</i>
+                        <div>
+                            <h5>Company Address</h5>
+                            <p>Nordirland Londonderry 12 Beechwood Ave</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i>📞</i>
+                        <div>
+                            <h5>Contact Phone</h5>
+                            <p>+44 7823454470</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i>🕒</i>
+                        <div>
+                            <h5>Business Hours</h5>
+                            <p>Monday - Friday : 09:00 - 18:00</p>
+                        </div>
+                    </div>
+                    <div style="margin-top:30px;">
+                        <img src="https://amanuelgutierrez129-spec.github.io/333-12/47.jpg" alt="Contact Banner" style="width:100%;border-radius:10px;">
+                    </div>
+                    
+                    <!-- 新增联系我们子信息 -->
+                    <div class="contact-sub-info">
+                        <h4>Additional Contact Options</h4>
+                        <p><strong>Email:</strong> info@GetcinPro.com (General Inquiries)</p>
+                        <p><strong>Email:</strong> consulting@GetcinPro.com (Service Specific Queries)</p>
+                        <p><strong>WhatsApp:</strong> +44 7823454471 (24/7 Emergency Support)</p>
+                        <p><strong>LinkedIn:</strong> /company/GetcinPro-financial-consulting</p>
+                        <p><strong>Response Time:</strong> We aim to respond to all inquiries within 4 business hours</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Your Message</h3>
+                    <form id="contactForm">
+                        <input type="text" placeholder="Your Full Name" required>
+                        <input type="email" placeholder="Your Email Address" required>
+                        <input type="text" placeholder="Your Contact Number">
+                        <textarea rows="5" placeholder="Please describe your financial consulting needs in detail"></textarea>
+                        <button type="submit" class="btn-primary">Submit Message</button>
+                        <p class="submit-tip" id="successTip">Submitted successfully! We will contact you shortly.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>GetcinPro</h4>
+                    <p>Professional global financial information consulting service provider, dedicated to providing high-quality and reliable financial consulting solutions for global users.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <p><a href="#home">Home Page</a></p>
+                    <p><a href="#about">About Company</a></p>
+                    <p><a href="#services">Core Services</a></p>
+                    <p><a href="#contact">Contact Way</a></p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Details</h4>
+                    <p>Address: Nordirland Londonderry 12 Beechwood Ave</p>
+                    <p>Tel: +44 7823454470</p>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 GetcinPro All Rights Reserved | Financial Information Consulting Services
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+        });
+
+        // Close mobile menu after clicking link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+            });
+        });
+
+        // Form submit always show success
+        const contactForm = document.getElementById('contactForm');
+        const successTip = document.getElementById('successTip');
+        contactForm.addEventListener('submit', function(e){
+            e.preventDefault();
+            successTip.style.display = 'block';
+            setTimeout(()=>{
+                successTip.style.display = 'none';
+                contactForm.reset();
+            },3000);
+        });
+
+        // Smooth scroll navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if(targetElement){
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 75,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
